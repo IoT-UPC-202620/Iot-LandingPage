@@ -229,24 +229,24 @@ function handleSubmit(e) {
   });
 })();
 
-// ── Video About-the-Product ──
-(function initProductVideo() {
-  const frame = document.getElementById('product-video');
-  const play = document.getElementById('video-play');
-  const soon = document.getElementById('video-soon');
-  if (!frame || !play) return;
-
-  play.addEventListener('click', () => {
-    const id = (frame.dataset.youtubeId || '').trim();
-    if (!id) {
-      if (soon) soon.hidden = false;
-      return;
-    }
-    const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
-    iframe.title = 'Video About-the-Product de Edifika';
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-    iframe.allowFullscreen = true;
-    frame.replaceChildren(iframe);
+// ── Videos About-the-Product y About-the-Team ──
+(function initVideos() {
+  document.querySelectorAll('.video-frame[data-youtube-id]').forEach((frame) => {
+    const play = frame.querySelector('button.video-poster');
+    if (!play) return;
+    play.addEventListener('click', () => {
+      const id = (frame.dataset.youtubeId || '').trim();
+      if (!id) {
+        const soon = frame.querySelector('.video-soon');
+        if (soon) soon.hidden = false;
+        return;
+      }
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+      iframe.title = frame.dataset.videoTitle || 'Video de Edifika';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      frame.replaceChildren(iframe);
+    });
   });
 })();
