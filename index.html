@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261204" />
+  <link rel="stylesheet" href="style.css?v=20261205" />
 </head>
 <body>
 
@@ -607,6 +607,10 @@
         <input type="text" id="cta-name" data-i18n-placeholder="cta.placeholder_name" placeholder="Tu nombre" required />
         <input type="email" id="cta-email" data-i18n-placeholder="cta.placeholder_email" placeholder="Correo electrónico" required />
         <input type="text" id="cta-building" data-i18n-placeholder="cta.placeholder_building" placeholder="Nombre del edificio o empresa" />
+        <label class="cta-terms">
+          <input type="checkbox" id="cta-terms" required />
+          <span><span data-i18n="terms.accept">Acepto los</span> <button type="button" class="terms-link" data-open-terms data-i18n="terms.link">Términos y condiciones</button></span>
+        </label>
         <button type="submit" class="btn-cta-submit" data-i18n="cta.submit">Solicitar demo gratuita</button>
       </form>
       <div class="cta-success" id="cta-success" style="display:none">
@@ -648,6 +652,10 @@
           <a href="#segments">Propietarios</a>
           <a href="#segments">Inquilinos</a>
         </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.legal">Legal</h4>
+          <a href="#terms" data-open-terms data-i18n="terms.link">Términos y condiciones</a>
+        </div>
         <div class="footer-col" id="contact">
           <h4 data-i18n="footer.contact">Contacto</h4>
           <a href="mailto:contacto@edifika.pe">contacto@edifika.pe</a>
@@ -667,6 +675,46 @@
     </div>
   </footer>
 
+  <!-- TERMS MODAL -->
+  <div class="terms-modal" id="terms-modal" role="dialog" aria-modal="true" aria-labelledby="terms-title" hidden>
+    <div class="terms-dialog">
+      <div class="terms-header">
+        <div>
+          <h2 id="terms-title" data-i18n="terms.title">Términos y condiciones</h2>
+          <p class="terms-updated" data-i18n="terms.updated">Última actualización: 5 de diciembre de 2026</p>
+        </div>
+        <button class="terms-close" id="terms-close" type="button" aria-label="Cerrar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="terms-body">
+        <h3 data-i18n="terms.s1_t">1. Aceptación de los términos</h3>
+        <p data-i18n="terms.s1_p">Al acceder a este sitio web, solicitar una demostración o utilizar la plataforma Edifika, aceptas estos Términos y condiciones. Si no estás de acuerdo con ellos, te pedimos no utilizar el servicio.</p>
+        <h3 data-i18n="terms.s2_t">2. Descripción del servicio</h3>
+        <p data-i18n="terms.s2_p">Edifika es una plataforma digital de Condomia para la gestión de condominios que permite administrar pagos y deudas, reservar áreas comunes, publicar comunicados oficiales y gestionar unidades y residentes.</p>
+        <h3 data-i18n="terms.s3_t">3. Registro y cuentas de usuario</h3>
+        <p data-i18n="terms.s3_p">Para usar la plataforma debes crear una cuenta con información veraz y actualizada. Eres responsable de mantener la confidencialidad de tus credenciales y de toda actividad realizada desde tu cuenta. El administrador del condominio es responsable de vincular correctamente a cada residente con su unidad.</p>
+        <h3 data-i18n="terms.s4_t">4. Planes, pagos y facturación</h3>
+        <p data-i18n="terms.s4_p">Los planes se cobran mensualmente por edificio según las tarifas publicadas en este sitio. Los pagos en línea se procesan a través de pasarelas de terceros (como Culqi o Yape); Edifika no almacena los datos completos de tarjetas. Las tarifas pueden actualizarse previo aviso con al menos 30 días de anticipación.</p>
+        <h3 data-i18n="terms.s5_t">5. Uso aceptable</h3>
+        <p data-i18n="terms.s5_p">Te comprometes a no usar la plataforma para fines ilícitos, publicar contenido ofensivo o falso en el canal comunitario, intentar acceder a cuentas o datos de otros usuarios, ni interferir con el funcionamiento del servicio. Podemos suspender cuentas que incumplan estas reglas.</p>
+        <h3 data-i18n="terms.s6_t">6. Protección de datos personales</h3>
+        <p data-i18n="terms.s6_p">Tratamos tus datos personales conforme a la Ley N.° 29733, Ley de Protección de Datos Personales del Perú, y su reglamento. Usamos tu información únicamente para prestar el servicio, contactarte sobre tu solicitud y mejorar la plataforma. Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición escribiendo a contacto@edifika.pe.</p>
+        <h3 data-i18n="terms.s7_t">7. Propiedad intelectual</h3>
+        <p data-i18n="terms.s7_p">La marca Edifika, el software, los diseños y los contenidos de este sitio son propiedad de Condomia. No se permite su copia, modificación o distribución sin autorización previa por escrito.</p>
+        <h3 data-i18n="terms.s8_t">8. Limitación de responsabilidad</h3>
+        <p data-i18n="terms.s8_p">Edifika se ofrece «tal cual». Trabajamos para mantener el servicio disponible y seguro, pero no garantizamos que esté libre de interrupciones o errores. Condomia no es responsable por decisiones administrativas del condominio ni por fallas de servicios de terceros.</p>
+        <h3 data-i18n="terms.s9_t">9. Modificaciones</h3>
+        <p data-i18n="terms.s9_p">Podemos actualizar estos términos en cualquier momento. Publicaremos la versión vigente en este sitio indicando la fecha de última actualización. El uso continuado del servicio implica la aceptación de los cambios.</p>
+        <h3 data-i18n="terms.s10_t">10. Ley aplicable y contacto</h3>
+        <p data-i18n="terms.s10_p">Estos términos se rigen por las leyes de la República del Perú. Cualquier controversia será resuelta ante los tribunales de Lima. Para consultas, escríbenos a contacto@edifika.pe.</p>
+      </div>
+      <div class="terms-footer">
+        <button type="button" class="btn-cta-submit terms-accept" id="terms-accept" data-i18n="terms.accept_btn">Entendido</button>
+      </div>
+    </div>
+  </div>
+
   <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Captura ampliada" hidden>
     <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar">
@@ -684,6 +732,6 @@
     </figure>
   </div>
 
-  <script src="app.js?v=20261204"></script>
+  <script src="app.js?v=20261205"></script>
 </body>
 </html>
